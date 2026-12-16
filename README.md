@@ -45,3 +45,4 @@ MIT (see [LICENSE](LICENSE)). The Looper bundles **Signalsmith Stretch**, which 
 ## Support
 
 If Etude helps your practice, you can [buy me a coffee ☕](https://buymeacoffee.com/onurcelep).
+<!-- review liveness probe, not to be merged -->
