@@ -1,17 +1,20 @@
 name: Claude Code Review
 
+# Caller only: the job runs from the reusable workflow named under `uses:`,
+# so a fix there reaches this repository at its next run, with no restamp.
+# This file keeps what must stay per repository: the triggers and the
+# permission ceiling (the called job can use at most what is granted here).
 on:
   pull_request:
     types: [opened, synchronize, ready_for_review, reopened]
 
 jobs:
   claude-review:
-    # The called workflow can use at most the permissions granted here.
     permissions:
       contents: read
       pull-requests: write
       issues: read
       id-token: write
-    uses: onurcelep/ai-factory/.github/workflows/reusable-claude-code-review.yml@test/reusable-workflows
+    uses: onurcelep/ai-factory/.github/workflows/reusable-claude-code-review.yml@main
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
